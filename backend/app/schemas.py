@@ -29,3 +29,11 @@ class EntryPayload(BaseModel):
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+
+
+class LinkPayload(BaseModel):
+    """观测记录关联仪器校准记录；calibration_id 为主，target_id 为兼容别名。"""
+
+    calibration_id: int | None = None
+    target_id: int | None = None
+    scope: dict[str, Any] | str | None = None

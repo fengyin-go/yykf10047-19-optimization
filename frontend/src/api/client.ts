@@ -7,6 +7,9 @@ export function request(path: string, init?: RequestInit): Promise<Response> {
     headers: { 'Content-Type': 'application/json' },
     ...init,
   }).catch((error: unknown) => {
+    // 查询被更新的请求取代时主动中断，调用方据此静默丢弃旧响应。
+    if (error instanceof DOMException && error.name === 'AbortError') throw error
+    if (error instanceof Error && error.name === 'AbortError') throw error
     const detail = error instanceof Error ? error.message : '请求未送达'
     throw new Error(`接口请求失败：${detail}`)
   })
